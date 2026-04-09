@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source tree
+        run: python -m compileall src scripts tests
+      - name: Validate YAML config parses
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+          data = yaml.safe_load(Path('configs/cartpole_dqn.yaml').read_text())
+          assert isinstance(data, dict)
+          assert data['algorithm'] == 'dqn'
+          print('config-ok')
+          PY

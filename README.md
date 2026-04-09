@@ -1,5 +1,9 @@
 # rl-lab
 
+![CI](https://github.com/wzh886/rl-lab/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Release](https://img.shields.io/github/v/release/wzh886/rl-lab)
+
 A compact, portfolio-worthy reinforcement learning starter focused on **clean abstractions, reproducible experiments, and practical engineering discipline**.
 
 This repository is intentionally not a giant framework. It is a serious baseline you can understand, extend, and present:
