@@ -113,6 +113,9 @@ rl-lab/
 
 ## Quickstart
 
+For a concrete training/evaluation flow, see [`docs/experiment-walkthrough.md`](docs/experiment-walkthrough.md).
+
+
 ### 1. Create an environment
 
 ```bash
