@@ -1,0 +1,34 @@
+experiment_name: cartpole-dqn-baseline
+algorithm: dqn
+
+env:
+  id: CartPole-v1
+  render_mode: null
+  max_episode_steps: 500
+
+network:
+  hidden_sizes: [128, 128]
+
+dqn:
+  gamma: 0.99
+  learning_rate: 0.001
+  batch_size: 64
+  buffer_size: 50000
+  learning_starts: 1000
+  train_frequency: 1
+  target_update_interval: 250
+  gradient_clip_norm: 10.0
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 20000
+  double_dqn: true
+
+train:
+  total_steps: 30000
+  seed: 42
+  eval_interval: 5000
+  eval_episodes: 10
+  checkpoint_interval: 10000
+  log_interval: 1000
+  device: auto
+  artifact_dir: artifacts/cartpole_dqn
